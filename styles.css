@@ -1,0 +1,297 @@
+:root{
+  --bg1:#ffe9f7;
+  --bg2:#efe7ff;
+  --card:#ffffff;
+  --stroke:rgba(234,220,243,.9);
+  --text:#3b2b47;
+  --muted:#8c6fa3;
+  --pink:#ff8fdc;
+  --purple:#b993ff;
+  --shadow:0 12px 35px rgba(160,120,190,.18);
+  --radius:18px;
+
+  --postit:#fff6a8;
+  --postit2:#ffe9a6;
+}
+
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family: system-ui,-apple-system,Segoe UI,Roboto,Arial;
+  color:var(--text);
+  min-height:100vh;
+  background:
+    radial-gradient(900px 700px at 15% 20%, rgba(255,143,220,.50) 0%, transparent 60%),
+    radial-gradient(900px 700px at 85% 25%, rgba(185,147,255,.50) 0%, transparent 60%),
+    linear-gradient(135deg,var(--bg1),var(--bg2));
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:26px 16px 40px;
+}
+
+h1{ margin:0 0 6px; font-size: clamp(22px, 3vw, 32px); }
+.sub{ margin:0 0 14px; color:var(--muted); line-height:1.35; }
+
+.card{
+  background:var(--card);
+  border:1px solid var(--stroke);
+  border-radius:var(--radius);
+  padding:16px;
+  box-shadow:var(--shadow);
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  margin-bottom:12px;
+}
+
+.left{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  align-items:center;
+}
+
+.btn{
+  border:none;
+  border-radius:14px;
+  padding:10px 14px;
+  cursor:pointer;
+  font-weight:850;
+  color:var(--text);
+  background:#f4ecf9;
+  box-shadow:0 8px 18px rgba(0,0,0,.06);
+  transition: transform .06s ease, filter .2s ease;
+}
+.btn:hover{ filter: brightness(.98); }
+.btn:active{ transform: translateY(1px); }
+
+.btn.primary{
+  color:white;
+  background:linear-gradient(90deg,var(--pink),var(--purple));
+}
+
+.toggle{
+  display:flex;
+  gap:8px;
+  align-items:center;
+  padding:10px 12px;
+  border-radius:14px;
+  background:#faf7ff;
+  border:1px solid var(--stroke);
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+}
+
+.pills{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:12px;
+}
+.pill{
+  padding:7px 10px;
+  border-radius:999px;
+  background:#faf7ff;
+  border:1px solid var(--stroke);
+  color:var(--muted);
+  font-size:13px;
+  font-weight:800;
+}
+.pill strong{ color:var(--text); }
+
+.board{
+  display:grid;
+  gap:10px;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+}
+
+.cell{
+  border-radius:16px;
+  padding:10px 12px;
+  background:rgba(255,255,255,.82);
+  border:1px solid rgba(0,0,0,.04);
+  box-shadow:0 8px 18px rgba(0,0,0,.05);
+  cursor:pointer;
+  transition: transform .08s ease, filter .2s ease;
+  position:relative;
+  overflow:hidden;
+  line-height:1.25;
+  font-size:13px;
+}
+.cell:hover{ transform: translateY(-1px); filter: brightness(.99); }
+.cell.active{
+  outline:3px solid rgba(255,143,220,.85);
+  box-shadow:0 18px 35px rgba(255,143,220,.18), 0 18px 35px rgba(185,147,255,.12);
+}
+.cell:before{
+  content:"";
+  position:absolute;
+  inset:-40px -60px auto auto;
+  width:120px;
+  height:120px;
+  background: rgba(255,255,255,.32);
+  transform: rotate(25deg);
+  border-radius: 30px;
+}
+
+.log{
+  margin-top:14px;
+  font-size:12px;
+  color:var(--muted);
+  white-space:pre-line;
+  background:#faf7ff;
+  border:1px solid var(--stroke);
+  border-radius:16px;
+  padding:12px;
+}
+
+/* Confetti */
+#confetti{
+  position:fixed; inset:0;
+  pointer-events:none;
+  z-index:9998;
+  overflow:hidden;
+}
+.confetti{
+  position:absolute;
+  width:10px; height:14px;
+  border-radius:3px;
+  animation:fall 900ms linear forwards;
+}
+@keyframes fall{
+  to{ transform:translateY(110vh) rotate(720deg); opacity:0; }
+}
+
+/* Result modal */
+#modalWrap{
+  position:fixed; inset:0;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:9999;
+  padding:18px;
+  background: rgba(50, 20, 60, .18);
+  backdrop-filter: blur(4px);
+}
+.modal{
+  width:min(680px, 100%);
+  border-radius:22px;
+  background: linear-gradient(180deg, #ffffff, #faf7ff);
+  border:1px solid var(--stroke);
+  box-shadow: 0 26px 70px rgba(0,0,0,.18);
+  padding:16px;
+}
+.modalTop{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:10px;
+}
+.modalTitle{
+  font-weight:950;
+  font-size:14px;
+  color: var(--muted);
+  letter-spacing:.3px;
+}
+.close{
+  border:none;
+  cursor:pointer;
+  border-radius:14px;
+  padding:8px 10px;
+  font-weight:900;
+  background:#f4ecf9;
+}
+.resultBig{
+  display:flex;
+  gap:12px;
+  align-items:flex-start;
+  padding:12px;
+  border-radius:18px;
+  background: white;
+  border:1px solid rgba(0,0,0,.04);
+  box-shadow: 0 10px 25px rgba(0,0,0,.06);
+}
+.emoji{
+  font-size:26px;
+  line-height:1;
+  margin-top:2px;
+  white-space: pre-line;
+}
+.resultText{
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 950;
+  line-height:1.15;
+}
+.resultSub{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.35;
+  white-space: pre-line;
+}
+.modalBtns{
+  margin-top:12px;
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+}
+
+/* Post-it (jar draw) */
+.postitWrap{
+  margin-top:10px;
+  display:flex;
+  justify-content:center;
+}
+.postit{
+  width:min(520px, 100%);
+  background: linear-gradient(180deg, var(--postit), var(--postit2));
+  border-radius:14px 14px 10px 10px;
+  box-shadow: 0 18px 40px rgba(0,0,0,.16);
+  border: 1px solid rgba(0,0,0,.08);
+  padding:14px 14px 18px;
+  position:relative;
+  transform: rotate(-1deg);
+  animation: popIn 220ms ease-out;
+}
+@keyframes popIn{
+  from{ transform: rotate(-2deg) scale(.97); opacity:.6; }
+  to{ transform: rotate(-1deg) scale(1); opacity:1; }
+}
+.postit:before{
+  content:"";
+  position:absolute;
+  left:0; right:0;
+  top:0;
+  height:10px;
+  border-radius:14px 14px 0 0;
+  background: rgba(255,255,255,.35);
+}
+.postit .label{
+  font-weight:950;
+  color: rgba(60,40,70,.85);
+  font-size:12px;
+  letter-spacing:.4px;
+}
+.postit .book{
+  margin-top:8px;
+  font-size: clamp(18px, 2.4vw, 26px);
+  font-weight: 950;
+  line-height:1.15;
+}
+.postit .note{
+  margin-top:10px;
+  color: rgba(60,40,70,.75);
+  font-size:13px;
+  line-height:1.35;
+  white-space: pre-line;
+}

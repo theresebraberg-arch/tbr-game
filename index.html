@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>TBR Game 💗📚</title>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+<div id="confetti"></div>
+
+<div class="container">
+  <h1>💗 TBR Game</h1>
+  <p class="sub">Tryck <strong>PLAY</strong> när du inte vet vad du ska läsa. Rutorna är slumpade och du får ett tydligt resultat ✨</p>
+
+  <div class="card">
+    <div class="controls">
+      <div class="left">
+        <button class="btn primary" id="playBtn">PLAY ✨</button>
+        <button class="btn" id="jarBtn">TBR Jar 🫙</button>
+        <button class="btn" id="shuffleBtn">Blanda rutor</button>
+        <button class="btn" id="copyBtn">Kopiera senaste</button>
+        <button class="btn" id="resetBtn">Reset</button>
+      </div>
+
+      <label class="toggle" title="Om på: PLAY går igenom allt innan den börjar om.">
+        <input type="checkbox" id="noRepeats" checked />
+        No repeats
+      </label>
+    </div>
+
+    <div class="pills">
+      <div class="pill">Drag: <strong id="drawCount">0</strong></div>
+      <div class="pill">Kvar (no repeats): <strong id="remaining">-</strong></div>
+      <div class="pill">Senaste: <strong id="lastText">-</strong></div>
+    </div>
+
+    <div style="height:12px"></div>
+    <div class="board" id="board"></div>
+
+    <div class="log" id="log"></div>
+  </div>
+</div>
+
+<!-- Result modal -->
+<div id="modalWrap" role="dialog" aria-modal="true">
+  <div class="modal">
+    <div class="modalTop">
+      <div class="modalTitle">RESULTAT</div>
+      <button class="close" id="closeModal">Stäng</button>
+    </div>
+
+    <div class="resultBig">
+      <div class="emoji" id="modalEmoji">💗</div>
+      <div style="flex:1">
+        <div class="resultText" id="modalText">—</div>
+        <div class="resultSub" id="modalSub">—</div>
+
+        <!-- Post-it only for jar draw -->
+        <div class="postitWrap" id="postitWrap" style="display:none;">
+          <div class="postit">
+            <div class="label">TBR JAR • DIN BOK</div>
+            <div class="book" id="postitBook">—</div>
+            <div class="note">Det här är din nästa bok 😈💗</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modalBtns">
+      <button class="btn primary" id="modalPlayAgain">PLAY igen ✨</button>
+      <button class="btn" id="modalJar">TBR Jar 🫙</button>
+      <button class="btn" id="modalCopy">Kopiera</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
